@@ -3,6 +3,7 @@
   "build": {
     "dockerfile": "Dockerfile"
   },
+  "initializeCommand": "python3 .devcontainer/prepare-skills.py || python .devcontainer/prepare-skills.py || py .devcontainer/prepare-skills.py",
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
   "workspaceFolder": "/workspace",
   "remoteUser": "vscode",
@@ -10,6 +11,6 @@
   "mounts": [
     "source=opencode-config,target=/home/vscode/.config/opencode,type=volume",
     "source=opencode-data,target=/home/vscode/.local/share/opencode,type=volume",
-    "source=${localEnv:HOME}/.config/opencode/skills,target=/home/vscode/.config/opencode/skills,type=bind,readonly"
+    "source=${localWorkspaceFolder}/.devcontainer/host-skills,target=/home/vscode/.config/opencode/skills,type=bind,readonly"
   ]
 }
